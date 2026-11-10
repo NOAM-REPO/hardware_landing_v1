@@ -61,45 +61,45 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right Column: 3D Viewport Column */}
-        <div className="lg:col-span-7 relative h-[520px] sm:h-[640px] w-full flex items-center justify-center">
-          <div className="w-full h-full relative flex items-center justify-center">
+        {/* Right Column: 3D Terminal & Precision Callout Hotspots */}
+        <div className="lg:col-span-7 relative h-[560px] sm:h-[660px] w-full flex items-center justify-center">
+          <div className="relative w-full h-full flex items-center justify-center">
             
-            {/* Terminal Hardware Component */}
+            {/* Interactive 3D Terminal Image */}
             <POSTerminal finish={finish} viewpoint={viewpoint} />
 
-            {/* Hotspot Leader Callout 1 */}
-            <div className="absolute top-8 right-12 hidden sm:flex items-center gap-3 z-20 pointer-events-none">
-              <span className="bg-[#FAF7F2] border border-[#1B261C]/20 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#1B261C] shadow-sm">
+            {/* CALLOUT 1: NFC TAP ZONE (Top Header Placement) */}
+            <div className="absolute top-[18%] right-[42%] hidden sm:flex items-center gap-3 z-20 pointer-events-none">
+              <span className="bg-[#FAF7F2] border border-[#1B261C]/20 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#1B261C] shadow-md">
                 NFC Tap Zone
               </span>
-              <div className="w-16 h-[1px] bg-[#1B261C]/40 relative">
+              <div className="w-14 h-[1px] bg-[#1B261C]/50 relative">
                 <div className="absolute right-0 -top-1 w-2.5 h-2.5 rounded-full bg-[#1B261C]" />
               </div>
             </div>
 
-            {/* Hotspot Leader Callout 2 */}
-            <div className="absolute top-1/3 right-2 hidden sm:flex items-center gap-3 z-20 pointer-events-none">
-              <div className="w-14 h-[1px] bg-[#1B261C]/40 relative">
+            {/* CALLOUT 2: PAPERLESS BAY (Right Upper Side Alignment) */}
+            <div className="absolute top-[32%] right-[4%] hidden sm:flex items-center gap-3 z-20 pointer-events-none">
+              <div className="w-14 h-[1px] bg-[#1B261C]/50 relative">
                 <div className="absolute left-0 -top-1 w-2.5 h-2.5 rounded-full bg-[#1B261C]" />
               </div>
-              <span className="bg-[#FAF7F2] border border-[#1B261C]/20 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#1B261C] shadow-sm">
+              <span className="bg-[#FAF7F2] border border-[#1B261C]/20 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#1B261C] shadow-md">
                 Paperless Bay
               </span>
             </div>
 
-            {/* Hotspot Leader Callout 3 */}
-            <div className="absolute bottom-20 left-16 hidden sm:flex items-center gap-3 z-20 pointer-events-none">
-              <span className="bg-[#FAF7F2] border border-[#1B261C]/20 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#1B261C] shadow-sm">
+            {/* CALLOUT 3: OPTICAL SCANNER (Bottom Base Alignment) */}
+            <div className="absolute bottom-[36%] left-[4%] hidden sm:flex items-center gap-3 z-20 pointer-events-none">
+              <span className="bg-[#FAF7F2] border border-[#1B261C]/20 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#1B261C] shadow-md">
                 Optical Scanner
               </span>
-              <div className="w-16 h-[1px] bg-[#1B261C]/40 relative">
+              <div className="w-14 h-[1px] bg-[#1B261C]/50 relative">
                 <div className="absolute right-0 -top-1 w-2.5 h-2.5 rounded-full bg-[#1B261C]" />
               </div>
             </div>
 
-            {/* Curved Vector Rotation Arc */}
-            <div className="absolute bottom-16 right-36 hidden sm:flex flex-col items-center z-20 pointer-events-none">
+            {/* Drag to Rotate Indicator Arc */}
+            <div className="absolute bottom-[6%] right-[42%] hidden sm:flex flex-col items-center z-20 pointer-events-none">
               <div className="text-[11px] font-black uppercase tracking-widest text-[#1B261C]/80 rotate-[-12deg] mb-1">
                 Drag to Rotate 3D
               </div>
@@ -109,11 +109,11 @@ export default function HeroSection() {
               </svg>
             </div>
 
-            {/* Floating Control Stack */}
+            {/* Bottom-Right Floating UI Dock Controls */}
             <div className="absolute bottom-4 right-4 flex flex-col gap-3 z-30">
               
-              {/* Material Switcher Card */}
-              <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-[#1B261C]/15 shadow-md flex items-center justify-between gap-6 min-w-[240px]">
+              {/* Material Finish Switcher Card */}
+              <div className="bg-[#FAF7F2] p-3.5 rounded-2xl border border-[#1B261C]/15 shadow-md flex items-center justify-between gap-6 min-w-[240px]">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#3E4A2B] block">
                     Material Switcher
@@ -136,7 +136,7 @@ export default function HeroSection() {
                 </div>
               </div>
 
-              {/* Viewpoint Card */}
+              {/* Viewpoint Selector Card */}
               <div className="bg-[#FAF7F2] p-3.5 rounded-2xl border border-[#1B261C]/15 shadow-md space-y-2 min-w-[240px]">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#3E4A2B] block">
                   Interactive 3D Viewpoint
@@ -188,6 +188,7 @@ export default function HeroSection() {
               <video
                 controls
                 autoPlay
+                playsInline
                 className="w-full h-full object-cover"
               >
                 <source src="/videos/raku-pos-film.mp4" type="video/mp4" />
