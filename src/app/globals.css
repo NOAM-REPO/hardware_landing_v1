@@ -5,11 +5,13 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-raku-sand: #F3EFE6;
+  --color-raku-forest: #1B261C;
+  --color-raku-olive: #3E4A2B;
+  --color-raku-lunarsand: #D8CBB5;
+  --color-raku-obsidian: #1C1D1A;
+  --color-raku-cream: #FAF7F2;
 }
 
 @media (prefers-color-scheme: dark) {
