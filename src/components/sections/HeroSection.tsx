@@ -2,12 +2,23 @@
 
 import React, { useState } from 'react';
 import { POSTerminal, HardwareFinish, TerminalViewpoint } from '@/components/canvas/POSTerminal';
-import { Play, X } from 'lucide-react';
+import { Play, X, CheckCircle2 } from 'lucide-react';
 
 export default function HeroSection() {
   const [finish, setFinish] = useState<HardwareFinish>('olive');
   const [viewpoint, setViewpoint] = useState<TerminalViewpoint>('perspective');
   const [isVideoOpen, setIsVideoOpen] = useState<boolean>(false);
+  const [isDemoModalOpen, setIsDemoModalOpen] = useState<boolean>(false);
+  const [isDemoSubmitted, setIsDemoSubmitted] = useState<boolean>(false);
+
+  const handleDemoSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsDemoSubmitted(true);
+    setTimeout(() => {
+      setIsDemoSubmitted(false);
+      setIsDemoModalOpen(false);
+    }, 2500);
+  };
 
   return (
     <section className="relative min-h-screen bg-[#F3EFE6] text-[#1B261C] overflow-hidden flex flex-col justify-between">
@@ -27,7 +38,11 @@ export default function HeroSection() {
           <a href="#fleet" className="hover:text-[#1B261C] transition-colors">Resources ▾</a>
         </nav>
         
-        <button className="bg-[#1B261C] text-[#F3EFE6] px-6 py-2.5 rounded-full text-sm font-bold hover:bg-[#3E4A2B] transition-all shadow-sm">
+        {/* Functional Request Demo Unit Button */}
+        <button
+          onClick={() => setIsDemoModalOpen(true)}
+          className="bg-[#1B261C] text-[#F3EFE6] px-6 py-2.5 rounded-full text-sm font-bold hover:bg-[#3E4A2B] transition-all shadow-sm"
+        >
           Request Demo Unit
         </button>
       </header>
@@ -46,7 +61,10 @@ export default function HeroSection() {
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
-            <button className="bg-[#1B261C] text-[#F3EFE6] px-8 py-4 rounded-full font-bold shadow-md hover:bg-[#3E4A2B] transition-all transform hover:-translate-y-0.5">
+            <button
+              onClick={() => setIsDemoModalOpen(true)}
+              className="bg-[#1B261C] text-[#F3EFE6] px-8 py-4 rounded-full font-bold shadow-md hover:bg-[#3E4A2B] transition-all transform hover:-translate-y-0.5"
+            >
               Pre-Order Unit
             </button>
             
@@ -164,6 +182,119 @@ export default function HeroSection() {
         </div>
 
       </div>
+
+      {/* Demo Request Modal Overlay */}
+      {isDemoModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-fade-in">
+          <div className="bg-[#FAF7F2] text-[#1B261C] p-8 sm:p-10 rounded-3xl border border-[#1B261C]/20 max-w-lg w-full shadow-2xl relative space-y-6">
+            
+            {/* Close Button */}
+            <button
+              onClick={() => setIsDemoModalOpen(false)}
+              className="absolute top-6 right-6 p-2 rounded-full bg-[#1B261C]/5 hover:bg-[#1B261C]/10 text-[#1B261C] transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {isDemoSubmitted ? (
+              <div className="text-center py-8 space-y-4 animate-fade-in">
+                <div className="w-16 h-16 rounded-full bg-[#3E4A2B] text-white flex items-center justify-center mx-auto shadow-md">
+                  <CheckCircle2 className="w-8 h-8" />
+                </div>
+                <h3 className="text-2xl font-black uppercase text-[#1B261C]">Demo Unit Requested!</h3>
+                <p className="text-sm font-medium text-[#3E4A2B]">
+                  Thank you! Our hardware logistics team will ship your RAKU demo terminal to your address within 24 hours.
+                </p>
+              </div>
+            ) : (
+              <>
+                <div className="space-y-2">
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#3E4A2B]">
+                    Priority Merchant Access
+                  </span>
+                  <h3 className="text-2xl font-black uppercase tracking-tight text-[#1B261C]">
+                    Request Free Demo Unit
+                  </h3>
+                  <p className="text-xs text-[#3E4A2B]/80 font-medium">
+                    Experience RAKU's instant receipt engine firsthand with a fully configured test device.
+                  </p>
+                </div>
+
+                <form onSubmit={handleDemoSubmit} className="space-y-4">
+                  <div>
+                    <label className="text-xs font-bold uppercase tracking-wider text-[#1B261C] block mb-1">
+                      Full Name
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Samuel Oluyemi"
+                      className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold uppercase tracking-wider text-[#1B261C] block mb-1">
+                      Business / Store Name
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Apex Retail"
+                      className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-xs font-bold uppercase tracking-wider text-[#1B261C] block mb-1">
+                        Work Email
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        placeholder="samuel@business.com"
+                        className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold uppercase tracking-wider text-[#1B261C] block mb-1">
+                        Phone Number
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="+234 800 000 0000"
+                        className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold uppercase tracking-wider text-[#1B261C] block mb-1">
+                      Delivery Address (Nigeria)
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Street address, City, State"
+                      className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full bg-[#1B261C] text-[#F3EFE6] py-3.5 rounded-full font-bold text-sm shadow-md hover:bg-[#3E4A2B] transition-all pt-3"
+                  >
+                    Confirm Demo Unit Request
+                  </button>
+                </form>
+              </>
+            )}
+
+          </div>
+        </div>
+      )}
 
       {/* Product Showcase Video Modal Lightbox */}
       {isVideoOpen && (
