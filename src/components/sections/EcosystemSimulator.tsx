@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import { RefreshCw, CheckCircle2, ArrowRight, Smartphone, ShieldCheck, Zap } from 'lucide-react';
 
 export default function EcosystemSimulator() {
@@ -37,7 +36,7 @@ export default function EcosystemSimulator() {
             Hardware & Phone Ecosystem
           </h2>
           <p className="text-base sm:text-lg text-[#3E4A2B]/90 font-medium">
-            Test RAKU's zero-latency receipt transfer. Trigger a payment on the hardware terminal and watch the customer phone receive the verified receipt instantly.
+            Test RAKU&apos;s zero-latency receipt transfer. Trigger a payment on the hardware terminal and watch the customer phone receive the verified receipt instantly.
           </p>
         </div>
 

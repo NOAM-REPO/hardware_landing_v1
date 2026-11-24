@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import { ShoppingBag, CheckCircle2, X, ChevronRight, ShieldCheck, Truck } from 'lucide-react';
 
 interface AccessoryOption {

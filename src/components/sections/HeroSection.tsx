@@ -216,7 +216,7 @@ export default function HeroSection() {
                     Request Free Demo Unit
                   </h3>
                   <p className="text-xs text-[#3E4A2B]/80 font-medium">
-                    Experience RAKU's instant receipt engine firsthand with a fully configured test device.
+                    Experience RAKU&apos;s instant receipt engine firsthand with a fully configured test device.
                   </p>
                 </div>
 
@@ -228,7 +228,7 @@ export default function HeroSection() {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Samuel Oluyemi"
+                      placeholder="e.g. John Bull"
                       className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
                     />
                   </div>
@@ -253,7 +253,7 @@ export default function HeroSection() {
                       <input
                         type="email"
                         required
-                        placeholder="samuel@business.com"
+                        placeholder="Johnbull@business.com"
                         className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
                       />
                     </div>
