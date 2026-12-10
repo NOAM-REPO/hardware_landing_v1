@@ -3,59 +3,14 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { Smartphone, Wifi, QrCode, Printer } from 'lucide-react';
+import { FEATURES, type FeatureIconKey } from '@/data/features';
 
-interface FeatureStep {
-  id: string;
-  title: string;
-  tagline: string;
-  description: string;
-  icon: React.ElementType;
-  badge: string;
-  hotspotPosition: { top: string; left: string };
-}
-
-const FEATURES: FeatureStep[] = [
-  {
-    id: 'display',
-    title: 'Edge-to-Edge Merchant Display',
-    tagline: 'High-Brightness Touch Interface',
-    description:
-      'Ultra-responsive capacitive glass display designed for outdoor readability, instant touch feedback, and anti-glare operation during peak checkout hours.',
-    icon: Smartphone,
-    badge: 'Full Touch Screen',
-    hotspotPosition: { top: '56%', left: '50%' },
-  },
-  {
-    id: 'nfc',
-    title: 'Instant QR & NFC Contactless Zone',
-    tagline: 'Sub-Second Tap & Pay',
-    description:
-      'Integrated multi-band NFC array positioned at the top header for natural card and mobile wallet tapping without obstructing the display.',
-    icon: Wifi,
-    badge: 'NFC Antenna Plate',
-    hotspotPosition: { top: '12%', left: '50%' },
-  },
-  {
-    id: 'scanner',
-    title: 'High-Speed Optical Scanner',
-    tagline: 'Sub-200ms QR Engine',
-    description:
-      'Top-mounted wide-angle optical window captures customer QR codes, payment tokens, and transaction actions quickly and reliably.',
-    icon: QrCode,
-    badge: 'Optical Scanner Window',
-    hotspotPosition: { top: '18%', left: '50%' },
-  },
-  {
-    id: 'printer',
-    title: 'Thermal Receipt Bay (Hybrid Mode)',
-    tagline: 'Paperless Core with Print Backup',
-    description:
-      'Dual-mode engine designed for pure digital receipt issuance by default, with receipt printing support when physical slips are needed.',
-    icon: Printer,
-    badge: 'Paperless / Print Mode',
-    hotspotPosition: { top: '82%', left: '50%' },
-  },
-];
+const ICON_MAP: Record<FeatureIconKey, React.ElementType> = {
+  display: Smartphone,
+  nfc: Wifi,
+  scanner: QrCode,
+  printer: Printer,
+};
 
 export default function FeatureTour() {
   const [activeStep, setActiveStep] = useState<number>(0);
@@ -71,7 +26,7 @@ export default function FeatureTour() {
 
       <div className="max-w-7xl mx-auto relative z-10 space-y-16">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-5">
+        <div className="text-center max-w-3xl mx-auto space-y-4">
           <span className="text-xs font-bold uppercase tracking-widest text-[#D8CBB5] bg-[#3E4A2B]/40 px-4 py-1.5 rounded-full border border-[#D8CBB5]/20">
             Hardware Guided Tour
           </span>
@@ -88,7 +43,7 @@ export default function FeatureTour() {
           {/* Left Column: Interactive Feature Cards */}
           <div className="lg:col-span-6 space-y-4">
             {FEATURES.map((feature, index) => {
-              const Icon = feature.icon;
+              const Icon = ICON_MAP[feature.iconKey];
               const isActive = activeStep === index;
               return (
                 <div
