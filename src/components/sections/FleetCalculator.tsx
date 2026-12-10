@@ -35,60 +35,113 @@ export default function FleetCalculator() {
   const [quantity, setQuantity] = useState<number>(5);
   const [selectedAccessories] = useState<string[]>(['dock']);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>('');
+
+  const [fullName, setFullName] = useState<string>('');
+  const [businessName, setBusinessName] = useState<string>('');
   const [industry, setIndustry] = useState<string>('');
   const [modalQuantity, setModalQuantity] = useState<string>('5');
+  const [email, setEmail] = useState<string>('');
+  const [phone, setPhone] = useState<string>('');
+  const [address, setAddress] = useState<string>('');
 
-  // Base hardware price per unit in Naira
   const BASE_PRICE = 180000;
 
-  // Tier discount calculation logic
   const getDiscountRate = (qty: number): number => {
-    if (qty >= 50) return 0.20; // 20% off
-    if (qty >= 20) return 0.15; // 15% off
-    if (qty >= 5) return 0.10;  // 10% off
-    return 0; // 0% off for 1-4 units
+    if (qty >= 50) return 0.20;
+    if (qty >= 20) return 0.15;
+    if (qty >= 5) return 0.10;
+    return 0;
   };
 
-  const discountRate = getDiscountRate(quantity);
-  const baseSubtotal = quantity * BASE_PRICE;
-  const discountSavings = baseSubtotal * discountRate;
-  const hardwareTotal = baseSubtotal - discountSavings;
+  const calculateTotals = (qty: number) => {
+    const rate = getDiscountRate(qty);
+    const base = qty * BASE_PRICE;
+    const savings = base * rate;
+    const hardware = base - savings;
+    const accessories = selectedAccessories.reduce((sum, accId) => {
+      const acc = ACCESSORIES.find((a) => a.id === accId);
+      return sum + (acc ? acc.pricePerUnit * qty : 0);
+    }, 0);
+    return {
+      discountRate: rate,
+      baseSubtotal: base,
+      discountSavings: savings,
+      accessoriesTotal: accessories,
+      grandTotal: hardware + accessories,
+    };
+  };
 
-  const accessoriesTotal = selectedAccessories.reduce((sum, accId) => {
-    const acc = ACCESSORIES.find((a) => a.id === accId);
-    return sum + (acc ? acc.pricePerUnit * quantity : 0);
-  }, 0);
+  const { discountRate, baseSubtotal, discountSavings, accessoriesTotal, grandTotal } =
+    calculateTotals(quantity);
 
-  const grandTotal = hardwareTotal + accessoriesTotal;
+  const activeModalQty = Math.min(20, Math.max(1, Number(modalQuantity) || quantity));
+  const modalTotals = calculateTotals(activeModalQty);
 
   const openQuoteModal = () => {
     setModalQuantity(String(quantity));
+    setErrorMessage('');
     setIsModalOpen(true);
   };
 
-  const handleSubmitLead = (e: React.FormEvent) => {
+  const handleSubmitLead = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsedQty = Number(modalQuantity);
-    if (!Number.isNaN(parsedQty) && parsedQty >= 1 && parsedQty <= 100) {
-      setQuantity(parsedQty);
+    setErrorMessage('');
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName,
+          businessName,
+          industry,
+          quantity: activeModalQty,
+          email,
+          phone,
+          address,
+          source: 'Fleet Calculator',
+          estimatedTotal: modalTotals.grandTotal,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to submit reservation.');
+      }
+
+      setQuantity(activeModalQty);
+      setIsSubmitted(true);
+
+      setTimeout(() => {
+        setIsSubmitted(false);
+        setIsModalOpen(false);
+        setFullName('');
+        setBusinessName('');
+        setIndustry('');
+        setEmail('');
+        setPhone('');
+        setAddress('');
+      }, 2800);
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
     }
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setIsModalOpen(false);
-      setIndustry('');
-    }, 2500);
   };
 
   return (
-    <section id="fleet" className="relative min-h-screen bg-[#F3EFE6] text-[#1B261C] py-24 px-6 lg:px-12 overflow-hidden flex flex-col justify-center">
-      {/* Background Architectural Vector Grid */}
+    <section
+      id="fleet"
+      className="relative min-h-screen bg-[#F3EFE6] text-[#1B261C] py-24 px-6 lg:px-12 overflow-hidden flex flex-col justify-center"
+    >
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1b261c0a_1px,transparent_1px),linear-gradient(to_bottom,#1b261c0a_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto w-full relative z-10 space-y-12">
-
-        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <span className="text-xs font-bold uppercase tracking-widest text-[#3E4A2B] bg-[#3E4A2B]/10 px-4 py-1.5 rounded-full border border-[#3E4A2B]/20">
             Fleet Deployment &amp; Pricing
@@ -101,10 +154,8 @@ export default function FleetCalculator() {
           </p>
         </div>
 
-        {/* Centered Order Summary Card */}
         <div className="flex justify-center">
           <div className="w-full max-w-lg bg-[#1B261C] text-[#F3EFE6] p-8 lg:p-10 rounded-3xl border border-[#1B261C] shadow-2xl space-y-8">
-
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <h3 className="text-lg font-black uppercase tracking-wider text-[#F3EFE6]">
                 Order Summary
@@ -114,7 +165,6 @@ export default function FleetCalculator() {
               </span>
             </div>
 
-            {/* Line Items Breakdown */}
             <div className="space-y-4 text-sm">
               <div className="flex justify-between">
                 <span className="text-[#D8CBB5]/80">Base Hardware Subtotal</span>
@@ -148,7 +198,6 @@ export default function FleetCalculator() {
               </div>
             </div>
 
-            {/* CTA Trigger Modal Button */}
             <button
               type="button"
               onClick={openQuoteModal}
@@ -164,15 +213,11 @@ export default function FleetCalculator() {
             </p>
           </div>
         </div>
-
       </div>
 
-      {/* Pre-Order Lead Capture Modal Overlay */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
           <div className="bg-[#FAF7F2] text-[#1B261C] p-8 sm:p-10 rounded-3xl border border-[#1B261C]/20 max-w-lg w-full shadow-2xl relative space-y-6 max-h-[92vh] overflow-y-auto">
-
-            {/* Close Button */}
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
@@ -188,7 +233,11 @@ export default function FleetCalculator() {
                 </div>
                 <h3 className="text-2xl font-black uppercase text-[#1B261C]">Quote Reserved!</h3>
                 <p className="text-sm font-medium text-[#3E4A2B]">
-                  Your fleet quote for <strong className="text-[#1B261C]">{modalQuantity || quantity} RAKU POS units</strong> has been submitted. A specialist will call you shortly.
+                  Your fleet quote for{' '}
+                  <strong className="text-[#1B261C]">
+                    {activeModalQty} RAKU POS {activeModalQty === 1 ? 'unit' : 'units'}
+                  </strong>{' '}
+                  has been sent to your email. A specialist will call you shortly.
                 </p>
               </div>
             ) : (
@@ -198,12 +247,21 @@ export default function FleetCalculator() {
                     Instant Lead Capture
                   </span>
                   <h3 className="text-2xl font-black uppercase tracking-tight text-[#1B261C]">
-                    Reserve {modalQuantity || quantity} RAKU {Number(modalQuantity || quantity) === 1 ? 'Unit' : 'Units'}
+                    Reserve {activeModalQty} RAKU {activeModalQty === 1 ? 'Unit' : 'Units'}
                   </h3>
                   <p className="text-xs text-[#3E4A2B]/80 font-medium">
-                    Total Estimated Quote: <strong className="text-[#1B261C]">₦{grandTotal.toLocaleString()}</strong>
+                    Total Estimated Quote:{' '}
+                    <strong className="text-[#1B261C]">
+                      ₦{modalTotals.grandTotal.toLocaleString()}
+                    </strong>
                   </p>
                 </div>
+
+                {errorMessage && (
+                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700">
+                    {errorMessage}
+                  </div>
+                )}
 
                 <form onSubmit={handleSubmitLead} className="space-y-4">
                   <div>
@@ -213,6 +271,8 @@ export default function FleetCalculator() {
                     <input
                       type="text"
                       required
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
                       placeholder="Full Name"
                       className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
                     />
@@ -225,6 +285,8 @@ export default function FleetCalculator() {
                     <input
                       type="text"
                       required
+                      value={businessName}
+                      onChange={(e) => setBusinessName(e.target.value)}
                       placeholder="e.g. Apex Retail"
                       className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
                     />
@@ -232,7 +294,10 @@ export default function FleetCalculator() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="fleet-industry-select" className="text-xs font-bold uppercase tracking-wider text-[#1B261C] block mb-1">
+                      <label
+                        htmlFor="fleet-industry-select"
+                        className="text-xs font-bold uppercase tracking-wider text-[#1B261C] block mb-1"
+                      >
                         Industry
                       </label>
                       <select
@@ -255,7 +320,10 @@ export default function FleetCalculator() {
                     </div>
 
                     <div>
-                      <label htmlFor="fleet-quantity-input" className="text-xs font-bold uppercase tracking-wider text-[#1B261C] block mb-1">
+                      <label
+                        htmlFor="fleet-quantity-input"
+                        className="text-xs font-bold uppercase tracking-wider text-[#1B261C] block mb-1"
+                      >
                         Quantity
                       </label>
                       <input
@@ -280,6 +348,8 @@ export default function FleetCalculator() {
                       <input
                         type="email"
                         required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                         placeholder="samuel@business.com"
                         className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
                       />
@@ -291,6 +361,8 @@ export default function FleetCalculator() {
                       <input
                         type="tel"
                         required
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
                         placeholder="+234 800 000 0000"
                         className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
                       />
@@ -304,6 +376,8 @@ export default function FleetCalculator() {
                     <input
                       type="text"
                       required
+                      value={address}
+                      onChange={(e) => setAddress(e.target.value)}
                       placeholder="Street address, City, State"
                       className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
                     />
@@ -311,18 +385,17 @@ export default function FleetCalculator() {
 
                   <button
                     type="submit"
-                    className="w-full bg-[#1B261C] text-[#F3EFE6] py-3.5 rounded-full font-bold text-sm shadow-md hover:bg-[#3E4A2B] transition-all pt-3"
+                    disabled={isSubmitting}
+                    className="w-full bg-[#1B261C] text-[#F3EFE6] py-3.5 rounded-full font-bold text-sm shadow-md hover:bg-[#3E4A2B] transition-all disabled:opacity-60"
                   >
-                    Confirm &amp; Submit Order
+                    {isSubmitting ? 'Sending Confirmation...' : 'Confirm & Submit Order'}
                   </button>
                 </form>
               </>
             )}
-
           </div>
         </div>
       )}
-
     </section>
   );
 }

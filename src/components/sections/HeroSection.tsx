@@ -8,19 +8,64 @@ import { Play, X, CheckCircle2 } from 'lucide-react';
 export default function HeroSection() {
   const [isVideoOpen, setIsVideoOpen] = useState<boolean>(false);
   const [isDemoModalOpen, setIsDemoModalOpen] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isDemoSubmitted, setIsDemoSubmitted] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>('');
+
+  const [fullName, setFullName] = useState<string>('');
+  const [businessName, setBusinessName] = useState<string>('');
   const [industry, setIndustry] = useState<string>('');
   const [quantity, setQuantity] = useState<string>('');
+  const [email, setEmail] = useState<string>('');
+  const [phone, setPhone] = useState<string>('');
+  const [address, setAddress] = useState<string>('');
 
-  const handleDemoSubmit = (e: React.FormEvent) => {
+  const handleDemoSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsDemoSubmitted(true);
-    setTimeout(() => {
-      setIsDemoSubmitted(false);
-      setIsDemoModalOpen(false);
-      setIndustry('');
-      setQuantity('');
-    }, 2500);
+    setErrorMessage('');
+    setIsSubmitting(true);
+
+    const parsedQty = Math.min(20, Math.max(1, Number(quantity) || 1));
+
+    try {
+      const response = await fetch('/api/quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName,
+          businessName,
+          industry,
+          quantity: parsedQty,
+          email,
+          phone,
+          address,
+          source: 'Hero Section',
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Unable to submit your unit request.');
+      }
+
+      setIsDemoSubmitted(true);
+      setTimeout(() => {
+        setIsDemoSubmitted(false);
+        setIsDemoModalOpen(false);
+        setFullName('');
+        setBusinessName('');
+        setIndustry('');
+        setQuantity('');
+        setEmail('');
+        setPhone('');
+        setAddress('');
+      }, 2500);
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -52,7 +97,11 @@ export default function HeroSection() {
         </nav>
 
         <button
-          onClick={() => setIsDemoModalOpen(true)}
+          type="button"
+          onClick={() => {
+            setErrorMessage('');
+            setIsDemoModalOpen(true);
+          }}
           className="bg-[#1B261C] text-[#F3EFE6] px-6 py-2.5 rounded-full text-sm font-bold hover:bg-[#3E4A2B] transition-all shadow-sm"
         >
           Request Unit
@@ -74,7 +123,11 @@ export default function HeroSection() {
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <button
-              onClick={() => setIsDemoModalOpen(true)}
+              type="button"
+              onClick={() => {
+                setErrorMessage('');
+                setIsDemoModalOpen(true);
+              }}
               className="bg-[#1B261C] text-[#F3EFE6] px-8 py-4 rounded-full font-bold shadow-md hover:bg-[#3E4A2B] transition-all transform hover:-translate-y-0.5"
             >
               Order Unit
@@ -82,6 +135,7 @@ export default function HeroSection() {
 
             {/* Watch Film Trigger Button */}
             <button
+              type="button"
               onClick={() => setIsVideoOpen(true)}
               className="border-2 border-[#1B261C] text-[#1B261C] px-8 py-4 rounded-full font-bold hover:bg-[#1B261C]/5 transition-all flex items-center gap-2 group"
             >
@@ -139,6 +193,7 @@ export default function HeroSection() {
           <div className="bg-[#FAF7F2] text-[#1B261C] p-8 sm:p-10 rounded-3xl border border-[#1B261C]/20 max-w-lg w-full shadow-2xl relative space-y-6 max-h-[92vh] overflow-y-auto">
 
             <button
+              type="button"
               onClick={() => setIsDemoModalOpen(false)}
               className="absolute top-6 right-6 p-2 rounded-full bg-[#1B261C]/5 hover:bg-[#1B261C]/10 text-[#1B261C] transition-colors"
             >
@@ -169,6 +224,12 @@ export default function HeroSection() {
                   </p>
                 </div>
 
+                {errorMessage && (
+                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700">
+                    {errorMessage}
+                  </div>
+                )}
+
                 <form onSubmit={handleDemoSubmit} className="space-y-4">
                   <div>
                     <label className="text-xs font-bold uppercase tracking-wider text-[#1B261C] block mb-1">
@@ -177,6 +238,8 @@ export default function HeroSection() {
                     <input
                       type="text"
                       required
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
                       placeholder="Full Name"
                       className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
                     />
@@ -189,6 +252,8 @@ export default function HeroSection() {
                     <input
                       type="text"
                       required
+                      value={businessName}
+                      onChange={(e) => setBusinessName(e.target.value)}
                       placeholder="e.g. Apex Retail"
                       className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
                     />
@@ -247,6 +312,8 @@ export default function HeroSection() {
                       <input
                         type="email"
                         required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                         placeholder="samuel@business.com"
                         className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
                       />
@@ -258,6 +325,8 @@ export default function HeroSection() {
                       <input
                         type="tel"
                         required
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
                         placeholder="+234 800 000 0000"
                         className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
                       />
@@ -271,6 +340,8 @@ export default function HeroSection() {
                     <input
                       type="text"
                       required
+                      value={address}
+                      onChange={(e) => setAddress(e.target.value)}
                       placeholder="Street address, City, State"
                       className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
                     />
@@ -278,9 +349,10 @@ export default function HeroSection() {
 
                   <button
                     type="submit"
-                    className="w-full bg-[#1B261C] text-[#F3EFE6] py-3.5 rounded-full font-bold text-sm shadow-md hover:bg-[#3E4A2B] transition-all pt-3"
+                    disabled={isSubmitting}
+                    className="w-full bg-[#1B261C] text-[#F3EFE6] py-3.5 rounded-full font-bold text-sm shadow-md hover:bg-[#3E4A2B] transition-all pt-3 disabled:opacity-60"
                   >
-                    Confirm Unit Request
+                    {isSubmitting ? 'Sending Request...' : 'Confirm Unit Request'}
                   </button>
                 </form>
               </>
@@ -300,6 +372,7 @@ export default function HeroSection() {
                 RAKU POS Hardware — Product Film
               </span>
               <button
+                type="button"
                 onClick={() => setIsVideoOpen(false)}
                 className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
               >
