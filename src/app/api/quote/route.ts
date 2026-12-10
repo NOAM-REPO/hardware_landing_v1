@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 interface QuoteRequestBody {
   fullName: string;
   businessName: string;
@@ -17,6 +15,16 @@ interface QuoteRequestBody {
 
 export async function POST(req: Request) {
   try {
+    const apiKey = process.env.RESEND_API_KEY?.trim();
+    if (!apiKey || apiKey === 're_your_actual_resend_api_key_here') {
+      console.error('Missing or placeholder RESEND_API_KEY');
+      return NextResponse.json(
+        { error: 'Email service is not configured yet.' },
+        { status: 500 }
+      );
+    }
+    const resend = new Resend(apiKey);
+
     const body: QuoteRequestBody = await req.json();
     const {
       fullName,
