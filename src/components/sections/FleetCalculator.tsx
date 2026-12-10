@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ShoppingBag, CheckCircle2, X, ChevronRight, ShieldCheck, Truck } from 'lucide-react';
+import { ShoppingBag, CheckCircle2, X, ChevronRight } from 'lucide-react';
 
 interface AccessoryOption {
   id: string;
@@ -33,9 +33,11 @@ const ACCESSORIES: AccessoryOption[] = [
 
 export default function FleetCalculator() {
   const [quantity, setQuantity] = useState<number>(5);
-  const [selectedAccessories, setSelectedAccessories] = useState<string[]>(['dock']);
+  const [selectedAccessories] = useState<string[]>(['dock']);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [industry, setIndustry] = useState<string>('');
+  const [modalQuantity, setModalQuantity] = useState<string>('5');
 
   // Base hardware price per unit in Naira
   const BASE_PRICE = 180000;
@@ -60,18 +62,22 @@ export default function FleetCalculator() {
 
   const grandTotal = hardwareTotal + accessoriesTotal;
 
-  const toggleAccessory = (id: string) => {
-    setSelectedAccessories((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+  const openQuoteModal = () => {
+    setModalQuantity(String(quantity));
+    setIsModalOpen(true);
   };
 
   const handleSubmitLead = (e: React.FormEvent) => {
     e.preventDefault();
+    const parsedQty = Number(modalQuantity);
+    if (!Number.isNaN(parsedQty) && parsedQty >= 1 && parsedQty <= 100) {
+      setQuantity(parsedQty);
+    }
     setIsSubmitted(true);
     setTimeout(() => {
       setIsSubmitted(false);
       setIsModalOpen(false);
+      setIndustry('');
     }, 2500);
   };
 
@@ -80,112 +86,25 @@ export default function FleetCalculator() {
       {/* Background Architectural Vector Grid */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1b261c0a_1px,transparent_1px),linear-gradient(to_bottom,#1b261c0a_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto w-full relative z-10 space-y-16">
-        
+      <div className="max-w-7xl mx-auto w-full relative z-10 space-y-12">
+
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <span className="text-xs font-bold uppercase tracking-widest text-[#3E4A2B] bg-[#3E4A2B]/10 px-4 py-1.5 rounded-full border border-[#3E4A2B]/20">
-            Fleet Deployment & Pricing
+            Fleet Deployment &amp; Pricing
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#1B261C]">
             Scale Your Business Fleet
           </h2>
           <p className="text-base sm:text-lg text-[#3E4A2B]/90 font-medium">
-            Customize unit quantities, select essential accessories, and instantly calculate tier volume discounts for your operations.
+            Review your estimated fleet pricing and reserve units for your operations.
           </p>
         </div>
 
-        {/* Fleet Calculator 2-Column Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Left Column: Volume Slider & Accessory Checkboxes */}
-          <div className="lg:col-span-7 bg-[#FAF7F2] p-8 lg:p-10 rounded-3xl border border-[#1B261C]/15 shadow-sm space-y-8">
-            
-            {/* Terminal Quantity Slider */}
-            <div className="space-y-4">
-              <div className="flex justify-between items-baseline">
-                <label className="text-base font-bold text-[#1B261C] uppercase tracking-wide">
-                  Terminal Quantity
-                </label>
-                <div className="flex items-center gap-2">
-                  <span className="text-3xl font-black text-[#1B261C]">{quantity}</span>
-                  <span className="text-xs font-bold text-[#3E4A2B] uppercase">Units</span>
-                </div>
-              </div>
+        {/* Centered Order Summary Card */}
+        <div className="flex justify-center">
+          <div className="w-full max-w-lg bg-[#1B261C] text-[#F3EFE6] p-8 lg:p-10 rounded-3xl border border-[#1B261C] shadow-2xl space-y-8">
 
-              <input
-                type="range"
-                min="1"
-                max="100"
-                value={quantity}
-                onChange={(e) => setQuantity(Number(e.target.value))}
-                className="w-full h-3 bg-[#1B261C]/10 rounded-lg appearance-none cursor-pointer accent-[#3E4A2B]"
-              />
-
-              <div className="flex justify-between text-xs font-bold text-[#3E4A2B]/70">
-                <span>1 Unit (Standard)</span>
-                <span>5+ Units (10% Off)</span>
-                <span>20+ Units (15% Off)</span>
-                <span>50+ Units (20% Off)</span>
-              </div>
-            </div>
-
-            {/* Accessory Selector Toggles */}
-            <div className="space-y-4 pt-4 border-t border-[#1B261C]/10">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#3E4A2B]">
-                Hardware Accessories & Add-ons
-              </h3>
-
-              <div className="space-y-3">
-                {ACCESSORIES.map((acc) => {
-                  const isChecked = selectedAccessories.includes(acc.id);
-                  return (
-                    <div
-                      key={acc.id}
-                      onClick={() => toggleAccessory(acc.id)}
-                      className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-4 ${
-                        isChecked
-                          ? 'bg-[#3E4A2B]/10 border-[#3E4A2B] shadow-sm'
-                          : 'bg-white border-[#1B261C]/10 hover:border-[#1B261C]/30'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`w-5 h-5 rounded-md flex items-center justify-center transition-colors ${
-                            isChecked ? 'bg-[#3E4A2B] text-white' : 'border-2 border-[#1B261C]/30'
-                          }`}
-                        >
-                          {isChecked && <CheckCircle2 className="w-4 h-4" />}
-                        </div>
-                        <div>
-                          <h4 className="text-sm font-bold text-[#1B261C]">{acc.name}</h4>
-                          <p className="text-xs text-[#3E4A2B]/80">{acc.description}</p>
-                        </div>
-                      </div>
-                      <span className="text-xs font-bold text-[#1B261C] whitespace-nowrap">
-                        +₦{acc.pricePerUnit.toLocaleString()} / unit
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Included Guarantees */}
-            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[#1B261C]/10 text-xs font-semibold text-[#3E4A2B]">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#3E4A2B]" /> 2-Year Hardware Warranty
-              </div>
-              <div className="flex items-center gap-2">
-                <Truck className="w-4 h-4 text-[#3E4A2B]" /> Nationwide Express Shipping
-              </div>
-            </div>
-
-          </div>
-
-          {/* Right Column: Pricing Summary Card & Pre-Order Button */}
-          <div className="lg:col-span-5 bg-[#1B261C] text-[#F3EFE6] p-8 lg:p-10 rounded-3xl border border-[#1B261C] shadow-2xl space-y-8">
-            
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <h3 className="text-lg font-black uppercase tracking-wider text-[#F3EFE6]">
                 Order Summary
@@ -219,7 +138,7 @@ export default function FleetCalculator() {
                   <span className="text-xs font-bold uppercase tracking-wider text-[#D8CBB5] block">
                     Total Fleet Investment
                   </span>
-                  <span className="text-xs text-[#D8CBB5]/60">Taxes & shipping included</span>
+                  <span className="text-xs text-[#D8CBB5]/60">Taxes &amp; shipping included</span>
                 </div>
                 <div className="text-right">
                   <span className="text-3xl font-black text-[#F3EFE6]">
@@ -231,7 +150,8 @@ export default function FleetCalculator() {
 
             {/* CTA Trigger Modal Button */}
             <button
-              onClick={() => setIsModalOpen(true)}
+              type="button"
+              onClick={openQuoteModal}
               className="w-full bg-[#3E4A2B] text-[#F3EFE6] py-4 rounded-full font-bold text-base shadow-lg hover:bg-white hover:text-[#1B261C] transition-all flex items-center justify-center gap-2 group"
             >
               <ShoppingBag className="w-5 h-5" />
@@ -243,7 +163,6 @@ export default function FleetCalculator() {
               Submitting a request reserves your batch hardware allocation with zero commitment. Our business team will reach out within 2 hours.
             </p>
           </div>
-
         </div>
 
       </div>
@@ -251,10 +170,11 @@ export default function FleetCalculator() {
       {/* Pre-Order Lead Capture Modal Overlay */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-[#FAF7F2] text-[#1B261C] p-8 sm:p-10 rounded-3xl border border-[#1B261C]/20 max-w-lg w-full shadow-2xl relative space-y-6">
-            
+          <div className="bg-[#FAF7F2] text-[#1B261C] p-8 sm:p-10 rounded-3xl border border-[#1B261C]/20 max-w-lg w-full shadow-2xl relative space-y-6 max-h-[92vh] overflow-y-auto">
+
             {/* Close Button */}
             <button
+              type="button"
               onClick={() => setIsModalOpen(false)}
               className="absolute top-6 right-6 p-2 rounded-full bg-[#1B261C]/5 hover:bg-[#1B261C]/10 text-[#1B261C] transition-colors"
             >
@@ -268,7 +188,7 @@ export default function FleetCalculator() {
                 </div>
                 <h3 className="text-2xl font-black uppercase text-[#1B261C]">Quote Reserved!</h3>
                 <p className="text-sm font-medium text-[#3E4A2B]">
-                  Your fleet quote for <strong className="text-[#1B261C]">{quantity} RAKU POS units</strong> has been submitted. A specialist will call you shortly.
+                  Your fleet quote for <strong className="text-[#1B261C]">{modalQuantity || quantity} RAKU POS units</strong> has been submitted. A specialist will call you shortly.
                 </p>
               </div>
             ) : (
@@ -278,7 +198,7 @@ export default function FleetCalculator() {
                     Instant Lead Capture
                   </span>
                   <h3 className="text-2xl font-black uppercase tracking-tight text-[#1B261C]">
-                    Reserve {quantity} RAKU {quantity === 1 ? 'Unit' : 'Units'}
+                    Reserve {modalQuantity || quantity} RAKU {Number(modalQuantity || quantity) === 1 ? 'Unit' : 'Units'}
                   </h3>
                   <p className="text-xs text-[#3E4A2B]/80 font-medium">
                     Total Estimated Quote: <strong className="text-[#1B261C]">₦{grandTotal.toLocaleString()}</strong>
@@ -293,21 +213,63 @@ export default function FleetCalculator() {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Samuel Oluyemi"
+                      placeholder="Full Name"
                       className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
                     />
                   </div>
 
                   <div>
                     <label className="text-xs font-bold uppercase tracking-wider text-[#1B261C] block mb-1">
-                      Business / Merchant Name
+                      Business Name
                     </label>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Apex Retail Stores"
+                      placeholder="e.g. Apex Retail"
                       className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
                     />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="fleet-industry-select" className="text-xs font-bold uppercase tracking-wider text-[#1B261C] block mb-1">
+                        Industry
+                      </label>
+                      <select
+                        id="fleet-industry-select"
+                        required
+                        value={industry}
+                        onChange={(e) => setIndustry(e.target.value)}
+                        className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
+                      >
+                        <option value="" disabled>
+                          Select industry
+                        </option>
+                        <option value="Banking and finance">Banking and finance</option>
+                        <option value="Fintech">Fintech</option>
+                        <option value="Agriculture">Agriculture</option>
+                        <option value="Agents">Agents</option>
+                        <option value="Personal Business">Personal Business</option>
+                        <option value="Others">Others</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label htmlFor="fleet-quantity-input" className="text-xs font-bold uppercase tracking-wider text-[#1B261C] block mb-1">
+                        Quantity
+                      </label>
+                      <input
+                        id="fleet-quantity-input"
+                        type="number"
+                        min={1}
+                        max={20}
+                        required
+                        value={modalQuantity}
+                        onChange={(e) => setModalQuantity(e.target.value)}
+                        placeholder="1-20"
+                        className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
+                      />
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -335,11 +297,23 @@ export default function FleetCalculator() {
                     </div>
                   </div>
 
+                  <div>
+                    <label className="text-xs font-bold uppercase tracking-wider text-[#1B261C] block mb-1">
+                      Address (Nigeria)
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Street address, City, State"
+                      className="w-full px-4 py-3 rounded-xl border border-[#1B261C]/20 bg-white text-sm focus:outline-none focus:border-[#3E4A2B]"
+                    />
+                  </div>
+
                   <button
                     type="submit"
                     className="w-full bg-[#1B261C] text-[#F3EFE6] py-3.5 rounded-full font-bold text-sm shadow-md hover:bg-[#3E4A2B] transition-all pt-3"
                   >
-                    Confirm & Submit Order Reserve
+                    Confirm &amp; Submit Order
                   </button>
                 </form>
               </>

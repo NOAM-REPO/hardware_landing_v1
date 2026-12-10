@@ -19,37 +19,41 @@ const FEATURES: FeatureStep[] = [
     id: 'display',
     title: 'Edge-to-Edge Merchant Display',
     tagline: 'High-Brightness Touch Interface',
-    description: 'Ultra-responsive capacitive glass display designed for outdoor readability, instant touch feedback, and anti-glare operation during peak checkout hours.',
+    description:
+      'Ultra-responsive capacitive glass display designed for outdoor readability, instant touch feedback, and anti-glare operation during peak checkout hours.',
     icon: Smartphone,
     badge: 'Full Touch Screen',
-    hotspotPosition: { top: '50%', left: '50%' },
+    hotspotPosition: { top: '56%', left: '50%' },
   },
   {
     id: 'nfc',
     title: 'Instant QR & NFC Contactless Zone',
     tagline: 'Sub-Second Tap & Pay',
-    description: 'Integrated multi-band NFC array positioned at the top header for natural card and mobile wallet tapping without obstructing the display.',
+    description:
+      'Integrated multi-band NFC array positioned at the top header for natural card and mobile wallet tapping without obstructing the display.',
     icon: Wifi,
     badge: 'NFC Antenna Plate',
-    hotspotPosition: { top: '15%', left: '50%' },
+    hotspotPosition: { top: '12%', left: '50%' },
   },
   {
     id: 'scanner',
     title: 'High-Speed Optical Scanner',
     tagline: 'Sub-200ms QR Engine',
-    description: 'Bottom-mounted wide-angle optical lens instantly captures customer loyalty QR codes, digital coupons, and payment tokens in low lighting conditions.',
+    description:
+      'Top-mounted wide-angle optical window captures customer QR codes, payment tokens, and transaction actions quickly and reliably.',
     icon: QrCode,
-    badge: 'Laser Scanner Lens',
-    hotspotPosition: { top: '88%', left: '50%' },
+    badge: 'Optical Scanner Window',
+    hotspotPosition: { top: '18%', left: '50%' },
   },
   {
     id: 'printer',
     title: 'Thermal Receipt Bay (Hybrid Mode)',
     tagline: 'Paperless Core with Print Backup',
-    description: 'Dual-mode thermal engine designed for pure digital receipt issuance by default, with instant high-speed physical printing when paper compliance is required.',
+    description:
+      'Dual-mode engine designed for pure digital receipt issuance by default, with receipt printing support when physical slips are needed.',
     icon: Printer,
-    badge: 'Paperless / Thermal Slot',
-    hotspotPosition: { top: '28%', left: '50%' },
+    badge: 'Paperless / Print Mode',
+    hotspotPosition: { top: '82%', left: '50%' },
   },
 ];
 
@@ -58,19 +62,21 @@ export default function FeatureTour() {
   const currentFeature = FEATURES[activeStep];
 
   return (
-    <section id="feature-tour" className="relative min-h-screen bg-[#1B261C] text-[#F3EFE6] py-24 px-6 lg:px-12 overflow-hidden">
+    <section
+      id="feature-tour"
+      className="relative min-h-screen bg-[#1B261C] text-[#F3EFE6] py-24 px-6 lg:px-12 overflow-hidden"
+    >
       {/* Background Architectural Grid Pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#f3efe608_1px,transparent_1px),linear-gradient(to_bottom,#f3efe608_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10 space-y-16">
-        
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
+        <div className="text-center max-w-3xl mx-auto space-y-5">
           <span className="text-xs font-bold uppercase tracking-widest text-[#D8CBB5] bg-[#3E4A2B]/40 px-4 py-1.5 rounded-full border border-[#D8CBB5]/20">
             Hardware Guided Tour
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#F3EFE6]">
-            Engineered For Speed & Precision
+            Engineered For Speed &amp; Precision
           </h2>
           <p className="text-base sm:text-lg text-[#D8CBB5]/80 font-medium">
             Explore every physical component of the RAKU POS terminal engineered to handle high-volume retail transactions effortlessly.
@@ -79,7 +85,6 @@ export default function FeatureTour() {
 
         {/* Feature Tour 2-Column Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
           {/* Left Column: Interactive Feature Cards */}
           <div className="lg:col-span-6 space-y-4">
             {FEATURES.map((feature, index) => {
@@ -122,14 +127,14 @@ export default function FeatureTour() {
 
           {/* Right Column: Hardware Spotlight Viewport */}
           <div className="lg:col-span-6 relative h-[500px] sm:h-[600px] flex items-center justify-center bg-[#141C15] rounded-3xl border border-[#F3EFE6]/10 p-8 shadow-2xl">
-            
             {/* Terminal Image */}
             <div className="relative w-[300px] sm:w-[380px] h-[460px] sm:h-[520px]">
               <Image
-                src="/images/raku-pos-olive.png"
+                src="/images/raku-pos-real.png"
                 alt="RAKU POS Hardware Component Focus"
                 fill
                 priority
+                sizes="(max-width: 768px) 100vw, 45vw"
                 className="object-contain"
               />
 
@@ -156,6 +161,8 @@ export default function FeatureTour() {
               {FEATURES.map((_, i) => (
                 <button
                   key={i}
+                  type="button"
+                  aria-label={`View feature ${i + 1}`}
                   onClick={() => setActiveStep(i)}
                   className={`h-2 rounded-full transition-all ${
                     activeStep === i ? 'w-8 bg-[#D8CBB5]' : 'w-2 bg-[#F3EFE6]/20 hover:bg-[#F3EFE6]/40'
@@ -163,11 +170,8 @@ export default function FeatureTour() {
                 />
               ))}
             </div>
-
           </div>
-
         </div>
-
       </div>
     </section>
   );
