@@ -3,13 +3,6 @@
 import React, { useState } from 'react';
 import { ShoppingBag, CheckCircle2, X, ChevronRight, Minus, Plus } from 'lucide-react';
 
-interface AccessoryOption {
-  id: string;
-  name: string;
-  description: string;
-}
-
-
 export default function FleetCalculator() {
   const [quantity, setQuantity] = useState<number>(5);
   const [selectedAccessories] = useState<string[]>(['dock']);
