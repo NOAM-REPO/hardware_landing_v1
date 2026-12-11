@@ -9,23 +9,6 @@ interface AccessoryOption {
   description: string;
 }
 
-const ACCESSORIES: AccessoryOption[] = [
-  {
-    id: 'dock',
-    name: 'Smart Charging Cradle Dock',
-    description: 'High-speed desktop charging base with USB-A hub expansion',
-  },
-  {
-    id: 'bumper',
-    name: 'Heavy-Duty Silicone Bumper',
-    description: 'Drop-tested shockproof protective case for high-traffic environments',
-  },
-  {
-    id: 'sim',
-    name: 'Multi-Network 4G SIM Pack',
-    description: 'Pre-activated multi-carrier fallback data SIM for guaranteed uptime',
-  },
-];
 
 export default function FleetCalculator() {
   const [quantity, setQuantity] = useState<number>(5);
