@@ -42,6 +42,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: '/images/raku-logo-dark.png',
+    shortcut: '/images/raku-logo-dark.png',
     apple: '/images/raku-logo-dark.png',
   },
 };
