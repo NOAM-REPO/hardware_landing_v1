@@ -92,7 +92,7 @@ export default function FeatureTour() {
             {/* Terminal Image */}
             <div className="relative w-[300px] sm:w-[380px] h-[460px] sm:h-[520px]">
               <Image
-                src="/images/raku-pos-real.png"
+                src="/images/raku-pos-real-v3.png"
                 alt="RAKU POS Hardware Component Focus"
                 fill
                 priority
@@ -102,10 +102,13 @@ export default function FeatureTour() {
 
               {/* Active Hotspot Pulse Marker */}
               <div
-                className="absolute transform -translate-x-1/2 -translate-y-1/2 transition-all duration-500 z-20 flex items-center gap-3"
+                className={`absolute transform -translate-y-1/2 transition-all duration-500 z-20 flex items-center gap-3 ${
+                  currentFeature.hotspotPosition.left ? '-translate-x-1/2' : ''
+                }`}
                 style={{
                   top: currentFeature.hotspotPosition.top,
                   left: currentFeature.hotspotPosition.left,
+                  right: currentFeature.hotspotPosition.right,
                 }}
               >
                 <div className="relative flex items-center justify-center">

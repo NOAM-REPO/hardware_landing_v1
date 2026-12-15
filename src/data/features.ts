@@ -7,7 +7,7 @@ export interface FeatureStepData {
   description: string;
   iconKey: FeatureIconKey;
   badge: string;
-  hotspotPosition: { top: string; left: string };
+  hotspotPosition: { top: string; left?: string; right?: string };
 }
 
 export const FEATURES: FeatureStepData[] = [
@@ -19,7 +19,7 @@ export const FEATURES: FeatureStepData[] = [
       'Ultra-responsive capacitive glass display designed for outdoor readability, instant touch feedback, and anti-glare operation during peak checkout hours.',
     iconKey: 'display',
     badge: 'Full Touch Screen',
-    hotspotPosition: { top: '56%', left: '90%' },
+    hotspotPosition: { top: '50%', left: '96%' },
   },
   {
     id: 'scanner',
@@ -29,7 +29,7 @@ export const FEATURES: FeatureStepData[] = [
       'Top-mounted wide-angle optical window captures customer QR codes, payment tokens, and transaction actions quickly and reliably.',
     iconKey: 'scanner',
     badge: 'Optical Scanner Window',
-    hotspotPosition: { top: '20%', left: '90%' },
+    hotspotPosition: { top: '60%', right: '5%' },
   },
   {
     id: 'printer',
@@ -39,6 +39,6 @@ export const FEATURES: FeatureStepData[] = [
       'Dual-mode screen designed for pure digital receipt issuance by default, where you can scan and access your receipts on your mobile device.',
     iconKey: 'printer',
     badge: 'Secondary Display',
-    hotspotPosition: { top: '19%', left: '90%' },
+    hotspotPosition: { top: '22%', left: '95%' },
   },
 ];
