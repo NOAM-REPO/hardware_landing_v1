@@ -2,13 +2,10 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { Ruler, Layers } from 'lucide-react';
 import { SPEC_DATA, TECH_SPECS_COPY, type SpecCategory } from '@/data/specs';
 
 export default function TechSpecs() {
   const [activeTab, setActiveTab] = useState<SpecCategory>('display');
-  const [showDimensions, setShowDimensions] = useState<boolean>(false);
-  const [explodedView, setExplodedView] = useState<boolean>(false);
 
   const currentCategory = SPEC_DATA[activeTab] ?? SPEC_DATA.display;
   const ActiveIcon = currentCategory.icon;
@@ -24,9 +21,6 @@ export default function TechSpecs() {
       <div className="max-w-7xl mx-auto w-full relative z-10 space-y-16">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#D8CBB5] bg-[#3E4A2B]/40 px-4 py-1.5 rounded-full border border-[#D8CBB5]/20">
-            {TECH_SPECS_COPY.badge}
-          </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#F3EFE6]">
             {TECH_SPECS_COPY.heading}
           </h2>
@@ -37,84 +31,24 @@ export default function TechSpecs() {
 
         {/* Spec Content 2-Column Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column: Visual Hardware Viewport + CAD Overlay Toggles */}
-          <div className="lg:col-span-6 flex flex-col items-center space-y-6">
-            <div className="relative w-full h-[450px] sm:h-[520px] bg-[#141C15] rounded-3xl border border-[#F3EFE6]/10 p-8 flex items-center justify-center overflow-hidden shadow-2xl">
-              {/* Hardware Graphic Asset */}
-              <div
-                className={`relative w-[280px] sm:w-[340px] h-[400px] sm:h-[460px] transition-all duration-500 transform ${
-                  explodedView ? 'scale-105 rotate-3' : 'scale-100'
-                }`}
-              >
+          {/* Left Column: Hardware Viewport */}
+          <div className="lg:col-span-5 flex flex-col items-center">
+            <div className="relative w-full aspect-square max-w-md rounded-3xl bg-[#141C15] border border-white/10 p-8 flex items-center justify-center shadow-2xl overflow-hidden">
+              <div className="relative w-full h-full">
                 <Image
-                  src={explodedView ? '/images/raku-pos-real-v2.png' : '/images/raku-pos-real-v2.png'}
+                  src="/images/raku-pos-real-v3.png"
                   alt="RAKU POS Spec Model View"
                   fill
                   priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-contain"
                 />
-
-                {/* Dimension Line Markers Overlay */}
-                {showDimensions && (
-                  <div className="absolute inset-0 border-2 border-dashed border-[#D8CBB5]/40 rounded-2xl pointer-events-none animate-fade-in flex flex-col justify-between p-2">
-                    <div className="flex justify-between items-center text-[10px] font-mono text-[#D8CBB5] bg-[#1B261C]/90 px-2 py-0.5 rounded border border-[#D8CBB5]/30">
-                      <span>{TECH_SPECS_COPY.dimensionsOverlay.topLeft}</span>
-                      <span>{TECH_SPECS_COPY.dimensionsOverlay.topRight}</span>
-                    </div>
-                    <div className="text-center text-[10px] font-mono text-[#D8CBB5] bg-[#1B261C]/90 px-2 py-0.5 rounded border border-[#D8CBB5]/30 mx-auto">
-                      {TECH_SPECS_COPY.dimensionsOverlay.bottom}
-                    </div>
-                  </div>
-                )}
               </div>
-
-              {/* View Overlay Indicators */}
-              <div className="absolute top-4 left-4 flex gap-2 z-20">
-                {explodedView && (
-                  <span className="bg-[#3E4A2B] text-[#F3EFE6] px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
-                    {TECH_SPECS_COPY.badges.exploded}
-                  </span>
-                )}
-                {showDimensions && (
-                  <span className="bg-[#D8CBB5] text-[#1B261C] px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
-                    {TECH_SPECS_COPY.badges.dimensions}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {/* Interactive Toggle Pill Bar */}
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => setShowDimensions(!showDimensions)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 border ${
-                  showDimensions
-                    ? 'bg-[#D8CBB5] text-[#1B261C] border-[#D8CBB5]'
-                    : 'bg-[#141C15] text-[#D8CBB5] border-[#F3EFE6]/10 hover:border-[#F3EFE6]/30'
-                }`}
-              >
-                <Ruler className="w-4 h-4" />
-                {showDimensions ? TECH_SPECS_COPY.buttons.hideDimensions : TECH_SPECS_COPY.buttons.showDimensions}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setExplodedView(!explodedView)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 border ${
-                  explodedView
-                    ? 'bg-[#3E4A2B] text-[#F3EFE6] border-[#3E4A2B]'
-                    : 'bg-[#141C15] text-[#D8CBB5] border-[#F3EFE6]/10 hover:border-[#F3EFE6]/30'
-                }`}
-              >
-                <Layers className="w-4 h-4" />
-                {explodedView ? TECH_SPECS_COPY.buttons.standardView : TECH_SPECS_COPY.buttons.explodedView}
-              </button>
             </div>
           </div>
 
           {/* Right Column: Tabbed Specification Matrix */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-7 space-y-6">
             {/* Category Tab Selection Buttons */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-[#141C15] p-1.5 rounded-2xl border border-[#F3EFE6]/10">
               {(Object.keys(SPEC_DATA) as SpecCategory[]).map((key) => {
@@ -125,7 +59,7 @@ export default function TechSpecs() {
                     type="button"
                     key={key}
                     onClick={() => setActiveTab(key)}
-                    className={`flex flex-col items-center gap-1.5 py-3 px-2 rounded-xl text-xs font-bold transition-all ${
+                    className={`flex flex-col items-center gap-1.5 py-3 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       isActive
                         ? 'bg-[#3E4A2B] text-[#F3EFE6] shadow-md'
                         : 'text-[#D8CBB5]/60 hover:text-[#D8CBB5] hover:bg-[#F3EFE6]/5'

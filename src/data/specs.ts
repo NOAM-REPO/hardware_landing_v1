@@ -16,24 +16,8 @@ export interface SpecCategoryConfig {
 }
 
 export const TECH_SPECS_COPY = {
-  badge: 'Hardware Engineering',
   heading: 'Technical Specifications',
   subheading: 'Industrial-grade componentry optimized for continuous high-speed merchant throughput.',
-  dimensionsOverlay: {
-    topLeft: 'W: 80 mm',
-    topRight: 'H: 210 mm',
-    bottom: 'Depth: 45 mm | Weight: 420g',
-  },
-  badges: {
-    exploded: 'Internal Component Mode',
-    dimensions: 'CAD Line Overlay',
-  },
-  buttons: {
-    showDimensions: 'Show CAD Dimensions',
-    hideDimensions: 'Hide Dimensions',
-    explodedView: 'Exploded Hardware View',
-    standardView: 'Standard View',
-  },
 };
 
 export const SPEC_DATA: Record<SpecCategory, SpecCategoryConfig> = {

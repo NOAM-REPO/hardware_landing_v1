@@ -19,17 +19,7 @@ export const FEATURES: FeatureStepData[] = [
       'Ultra-responsive capacitive glass display designed for outdoor readability, instant touch feedback, and anti-glare operation during peak checkout hours.',
     iconKey: 'display',
     badge: 'Full Touch Screen',
-    hotspotPosition: { top: '56%', left: '50%' },
-  },
-  {
-    id: 'nfc',
-    title: 'Instant QR & NFC Contactless Zone',
-    tagline: 'Sub-Second Tap & Pay',
-    description:
-      'Integrated multi-band NFC array positioned at the top header for natural card and mobile wallet tapping without obstructing the display.',
-    iconKey: 'nfc',
-    badge: 'NFC Antenna Plate',
-    hotspotPosition: { top: '12%', left: '50%' },
+    hotspotPosition: { top: '56%', left: '90%' },
   },
   {
     id: 'scanner',
@@ -39,7 +29,7 @@ export const FEATURES: FeatureStepData[] = [
       'Top-mounted wide-angle optical window captures customer QR codes, payment tokens, and transaction actions quickly and reliably.',
     iconKey: 'scanner',
     badge: 'Optical Scanner Window',
-    hotspotPosition: { top: '18%', left: '50%' },
+    hotspotPosition: { top: '20%', left: '90%' },
   },
   {
     id: 'printer',
@@ -48,7 +38,7 @@ export const FEATURES: FeatureStepData[] = [
     description:
       'Dual-mode screen designed for pure digital receipt issuance by default, where you can scan and access your receipts on your mobile device.',
     iconKey: 'printer',
-    badge: 'Paperless / Print Mode',
-    hotspotPosition: { top: '82%', left: '50%' },
+    badge: 'Secondary Display',
+    hotspotPosition: { top: '19%', left: '90%' },
   },
 ];

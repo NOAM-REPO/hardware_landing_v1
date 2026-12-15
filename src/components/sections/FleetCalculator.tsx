@@ -112,9 +112,6 @@ export default function FleetCalculator() {
 
       <div className="max-w-7xl mx-auto w-full relative z-10 space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#3E4A2B] bg-[#3E4A2B]/10 px-4 py-1.5 rounded-full border border-[#3E4A2B]/20">
-            Fleet Sizing &amp; Allocation
-          </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#1B261C]">
             Let Get You Started With A Machine
           </h2>

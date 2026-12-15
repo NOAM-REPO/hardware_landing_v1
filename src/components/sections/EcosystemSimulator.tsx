@@ -10,9 +10,6 @@ export default function EcosystemSimulator() {
     >
       <div className="max-w-5xl mx-auto space-y-6">
         <div className="text-center space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#3E4A2B]">
-            Hardware &amp; Phone Ecosystem
-          </span>
           <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#1B261C]">
             How Instant Digital Receipts Work
           </h2>

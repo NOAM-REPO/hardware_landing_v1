@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { POSTerminal } from '@/components/canvas/POSTerminal';
 import { Play, X, CheckCircle2 } from 'lucide-react';
 
 export default function HeroSection() {
@@ -145,43 +144,17 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right Column: Terminal & Precision Callout Hotspots */}
-        <div className="lg:col-span-7 relative h-[560px] sm:h-[660px] w-full flex items-center justify-center">
-          <div className="relative w-full h-full flex items-center justify-center">
-
-            {/* Terminal Hardware Display */}
-            <POSTerminal />
-
-            {/* CALLOUT 1: NFC TAP ZONE */}
-            <div className="absolute top-[17%] right-[52%] hidden sm:flex items-center gap-3 z-20 pointer-events-none">
-              <span className="bg-[#FAF7F2] border border-[#1B261C]/20 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#1B261C] shadow-md">
-                NFC Tap Zone
-              </span>
-              <div className="w-14 h-[1px] bg-[#1B261C]/50 relative">
-                <div className="absolute right-0 -top-1 w-2.5 h-2.5 rounded-full bg-[#1B261C]" />
-              </div>
-            </div>
-
-            {/* CALLOUT 2: PAPERLESS BAY */}
-            <div className="absolute top-[52%] right-[5%] hidden sm:flex items-center gap-3 z-20 pointer-events-none">
-              <div className="w-14 h-[1px] bg-[#1B261C]/50 relative">
-                <div className="absolute left-0 -top-1 w-2.5 h-2.5 rounded-full bg-[#1B261C]" />
-              </div>
-              <span className="bg-[#FAF7F2] border border-[#1B261C]/20 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#1B261C] shadow-md">
-                Paperless Bay
-              </span>
-            </div>
-
-            {/* CALLOUT 3: OPTICAL SCANNER */}
-            <div className="absolute bottom-[36%] left-[6%] hidden sm:flex items-center gap-3 z-20 pointer-events-none">
-              <span className="bg-[#FAF7F2] border border-[#1B261C]/20 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#1B261C] shadow-md">
-                Optical Scanner
-              </span>
-              <div className="w-14 h-[1px] bg-[#1B261C]/50 relative">
-                <div className="absolute right-0 -top-1 w-2.5 h-2.5 rounded-full bg-[#1B261C]" />
-              </div>
-            </div>
-
+        {/* Right Column: Clean Terminal Display */}
+        <div className="lg:col-span-7 relative h-[440px] sm:h-[540px] w-full flex items-center justify-center">
+          <div className="relative w-full h-full max-w-xl flex items-center justify-center">
+            <Image
+              src="/images/raku-pos-real-v3.png"
+              alt="RAKU POS terminal and digital receipt display"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="object-contain drop-shadow-2xl"
+            />
           </div>
         </div>
 
