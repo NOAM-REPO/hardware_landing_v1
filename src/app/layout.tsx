@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import React from 'react';
+import Script from 'next/script';
 import './globals.css';
+
+const GTM_ID = 'GTM-P3C7CJX8';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://raku-hardware.vercel.app'),
@@ -55,6 +58,18 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased bg-[#F3EFE6] text-[#1B261C]">
+        <Script
+          id="gtm-loader"
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-data-layer" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
         {children}
       </body>
     </html>
